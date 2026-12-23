@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confeitaria DV | Bolos, mousses e docinhos</title>
+    <meta name="description" content="Confeitaria DV: bolo de chocolate, mousses, palha italiana e docinhos feitos com carinho. Peça pelo WhatsApp.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="#inicio" class="marca">Confeitaria <span>DV</span></a>
+            <button type="button" id="abrir-menu" class="botao-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+            <nav id="menu" class="menu">
+                <a href="#inicio">Início</a>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="capa">
+            <img src="assets/img/banner.jpg" alt="Logo da Confeitaria DV com cupcake, batedor e fatia de bolo, ao lado da confeiteira" class="capa-imagem">
+            <div class="container capa-chamada">
+                <p>Bolos, mousses e docinhos feitos com carinho, do jeitinho que você gosta.</p>
+                <a href="#cardapio" class="botao botao-cheio">Fazer pedido</a>
+            </div>
+        </section>
+
+        <section class="container como-funciona">
+            <article>
+                <span class="icone">🧁</span>
+                <h3>Pronta-entrega</h3>
+                <p>Doces já prontos para você retirar ou receber hoje mesmo.</p>
+            </article>
+            <article>
+                <span class="icone">🎂</span>
+                <h3>Sob encomenda</h3>
+                <p id="texto-encomenda">Bolos e docinhos feitos especialmente para a data que você escolher.</p>
+            </article>
+            <article>
+                <span class="icone">🛵</span>
+                <h3>Entrega ou retirada</h3>
+                <p>Você escolhe: a gente leva até você ou você retira com a gente.</p>
+            </article>
+        </section>
+
+        <section id="cardapio" class="secao">
+            <div class="container">
+                <h2 class="titulo-secao">Nosso cardápio</h2>
+                <p id="aviso-fechado" class="aviso" hidden>No momento não estamos recebendo pedidos. Mas pode olhar o cardápio à vontade!</p>
+                <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoria"></div>
+                <div id="lista-doces" class="lista-doces">
+                    <p class="carregando">Carregando os doces...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre" class="secao secao-clara">
+            <div class="container sobre">
+                <div>
+                    <h2 class="titulo-secao">Sobre a Confeitaria DV</h2>
+                    <p>
+                        A Confeitaria DV nasceu do amor por fazer doces que deixam qualquer dia mais especial.
+                        Cada bolo, mousse e docinho é preparado artesanalmente, com ingredientes selecionados
+                        e muito capricho em cada detalhe.
+                    </p>
+                    <p>
+                        Seja para um momento só seu, um presente ou uma festa, a gente faz com carinho para você.
+                    </p>
+                </div>
+                <ul class="diferenciais">
+                    <li><span>🍫</span> Chocolate de qualidade</li>
+                    <li><span>👩‍🍳</span> Feito artesanalmente</li>
+                    <li><span>💝</span> Perfeito para presentear</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contato" class="secao">
+            <div class="container contato">
+                <h2 class="titulo-secao">Fale com a gente</h2>
+                <p>Tire dúvidas, faça encomendas especiais ou peça um orçamento para a sua festa.</p>
+                <div class="botoes-contato">
+                    <a id="link-whatsapp" href="#" target="_blank" rel="noopener" class="botao botao-cheio">Chamar no WhatsApp</a>
+                    <a id="link-instagram" href="#" target="_blank" rel="noopener" class="botao botao-contorno">Ver o Instagram</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>© 2026 Confeitaria DV · Desenvolvido por JPS</p>
+    </footer>
+
+    <button type="button" id="barra-carrinho" class="barra-carrinho" hidden>
+        <span id="barra-qtd">0 itens</span>
+        <strong>Ver pedido</strong>
+        <span id="barra-total">R$ 0,00</span>
+    </button>
+
+    <div id="fundo" class="fundo" hidden></div>
+
+    <section id="modal-doce" class="modal" role="dialog" aria-modal="true" aria-labelledby="doce-nome" hidden>
+        <button type="button" class="fechar" data-fechar aria-label="Fechar">✕</button>
+        <div id="doce-foto" class="modal-foto"></div>
+        <div class="modal-corpo">
+            <span id="doce-tipo" class="selo"></span>
+            <h2 id="doce-nome"></h2>
+            <p id="doce-descricao" class="descricao"></p>
+            <fieldset id="doce-opcoes" class="opcoes-doce" hidden>
+                <legend>Escolha uma opção</legend>
+                <div id="lista-opcoes"></div>
+            </fieldset>
+            <div class="modal-rodape">
+                <div class="contador">
+                    <button type="button" id="menos" aria-label="Diminuir">−</button>
+                    <span id="quantidade">1</span>
+                    <button type="button" id="mais" aria-label="Aumentar">+</button>
+                </div>
+                <button type="button" id="adicionar" class="botao botao-cheio">Adicionar · <span id="preco-adicionar">R$ 0,00</span></button>
+            </div>
+        </div>
+    </section>
+
+    <section id="gaveta" class="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-titulo" hidden>
+        <div class="gaveta-topo">
+            <h2 id="gaveta-titulo">Seu pedido</h2>
+            <button type="button" class="fechar" data-fechar aria-label="Fechar">✕</button>
+        </div>
+
+        <div id="etapa-carrinho" class="gaveta-corpo">
+            <ul id="lista-carrinho" class="lista-carrinho"></ul>
+            <div class="resumo">
+                <div><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+            </div>
+            <button type="button" id="continuar" class="botao botao-cheio">Continuar</button>
+        </div>
+
+        <form id="etapa-dados" class="gaveta-corpo formulario" hidden novalidate>
+            <label>Seu nome
+                <input type="text" id="nome" maxlength="60" autocomplete="name">
+            </label>
+            <label>WhatsApp com DDD
+                <input type="tel" id="telefone" maxlength="20" placeholder="(35) 99999-9999" autocomplete="tel-national">
+                <small class="dica">Coloque o DDD antes do número</small>
+            </label>
+
+            <fieldset>
+                <legend>Como quer receber?</legend>
+                <div class="escolhas">
+                    <label class="escolha"><input type="radio" name="recebimento" value="retirada" checked> Retirar</label>
+                    <label class="escolha"><input type="radio" name="recebimento" value="entrega"> Entrega</label>
+                </div>
+            </fieldset>
+
+            <fieldset id="campos-endereco" class="caixa" hidden>
+                <legend>Endereço de entrega</legend>
+                <div class="grade-endereco">
+                    <label class="col-2">CEP
+                        <input type="text" id="cep" inputmode="numeric" maxlength="9" placeholder="00000-000">
+                        <small id="cep-info" class="dica">Preenche a rua sozinho</small>
+                    </label>
+                    <label class="col-4">Rua *
+                        <input type="text" id="rua" maxlength="100">
+                    </label>
+                    <label class="col-2">Número *
+                        <input type="text" id="numero" maxlength="10" placeholder="Ex.: 120">
+                    </label>
+                    <label class="col-4">Complemento
+                        <input type="text" id="complemento" maxlength="60" placeholder="Apto, bloco, casa">
+                    </label>
+                    <label class="col-3">Bairro *
+                        <input type="text" id="bairro" maxlength="60">
+                    </label>
+                    <label class="col-3">Cidade
+                        <input type="text" id="cidade" maxlength="60">
+                    </label>
+                    <label class="col-6">Ponto de referência
+                        <input type="text" id="referencia" maxlength="100">
+                    </label>
+                </div>
+            </fieldset>
+
+            <label id="campo-data" hidden>Para quando é a encomenda?
+                <input type="date" id="data">
+                <small id="dica-data" class="dica"></small>
+            </label>
+
+            <fieldset>
+                <legend>Pagamento</legend>
+                <div class="escolhas">
+                    <label class="escolha"><input type="radio" name="pagamento" value="Pix" checked> Pix</label>
+                    <label class="escolha"><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+                    <label class="escolha"><input type="radio" name="pagamento" value="Cartão"> Cartão</label>
+                </div>
+            </fieldset>
+
+            <label>Observação (opcional)
+                <textarea id="observacao" rows="2" maxlength="200" placeholder="Ex.: escrever 'Feliz aniversário' no bolo"></textarea>
+            </label>
+
+            <div class="resumo">
+                <div><span>Subtotal</span><span id="resumo-subtotal">R$ 0,00</span></div>
+                <div id="linha-taxa" hidden><span>Taxa de entrega</span><span id="resumo-taxa">R$ 0,00</span></div>
+                <div class="total"><span>Total</span><strong id="resumo-total">R$ 0,00</strong></div>
+            </div>
+
+            <p id="erro" class="erro" role="alert" hidden></p>
+
+            <div class="botoes-linha">
+                <button type="button" id="voltar" class="botao botao-contorno">Voltar</button>
+                <button type="submit" id="fazer-pedido" class="botao botao-cheio">Fazer pedido</button>
+            </div>
+        </form>
+
+        <div id="etapa-sucesso" class="gaveta-corpo sucesso" hidden>
+            <span class="icone-sucesso">✓</span>
+            <h3>Pedido nº <span id="numero-pedido"></span> recebido!</h3>
+            <p>Agora envie a mensagem pelo WhatsApp para a Confeitaria DV confirmar o seu pedido.</p>
+            <a id="link-pedido" href="#" target="_blank" rel="noopener" class="botao botao-cheio">Enviar pelo WhatsApp</a>
+        </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/cardapio.js"></script>
+</body>
+</html>

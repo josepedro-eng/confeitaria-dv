@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Painel | Confeitaria DV</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🧁%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body class="painel-corpo">
+
+    <header class="topo painel-topo">
+        <div class="container topo-conteudo">
+            <span class="marca">Painel <span>DV</span></span>
+            <div id="usuario" hidden>
+                <a href="index.html" target="_blank" class="botao-pequeno">Ver site</a>
+                <button type="button" id="sair" class="botao-pequeno">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="tela-login" class="painel-login" hidden>
+            <h1>Entrar no painel</h1>
+            <form id="form-login" class="formulario">
+                <label>E-mail
+                    <input type="email" id="login-email" required autocomplete="username">
+                </label>
+                <label>Senha
+                    <input type="password" id="login-senha" required autocomplete="current-password">
+                </label>
+                <p id="login-erro" class="erro" hidden></p>
+                <button type="submit" class="botao botao-cheio">Entrar</button>
+            </form>
+        </section>
+
+        <section id="tela-painel" hidden>
+            <nav class="abas">
+                <button type="button" class="chip ativo" data-aba="pedidos">Pedidos <span id="contador-novos" class="contador-novos" hidden></span></button>
+                <button type="button" class="chip" data-aba="doces">Doces</button>
+                <button type="button" class="chip" data-aba="categorias">Categorias</button>
+                <button type="button" class="chip" data-aba="config">Configurações</button>
+            </nav>
+
+            <div id="aba-pedidos">
+                <div class="filtros filtros-pedidos">
+                    <button type="button" class="chip ativo" data-filtro-pedido="abertos">Em andamento</button>
+                    <button type="button" class="chip" data-filtro-pedido="finalizados">Finalizados</button>
+                </div>
+                <div id="lista-pedidos" class="lista-pedidos"></div>
+            </div>
+
+            <div id="aba-doces" hidden>
+                <div class="cartao">
+                    <h2 id="titulo-form-doce">Novo doce</h2>
+                    <form id="form-doce" class="formulario grade-form" novalidate>
+                        <label>Nome
+                            <input type="text" id="doce-nome" maxlength="60" required>
+                        </label>
+                        <label>Categoria
+                            <select id="doce-categoria" required></select>
+                        </label>
+                        <label class="inteira">Descrição
+                            <textarea id="doce-descricao" rows="2" maxlength="240"></textarea>
+                        </label>
+                        <label>Tipo
+                            <select id="doce-tipo">
+                                <option value="pronta">Pronta-entrega</option>
+                                <option value="encomenda">Sob encomenda</option>
+                            </select>
+                        </label>
+                        <label>Preço (R$)
+                            <input type="number" id="doce-preco" min="0.01" step="0.01" required>
+                            <small class="dica">Se tiver tamanhos abaixo, vale o preço de cada tamanho</small>
+                        </label>
+
+                        <fieldset class="inteira caixa">
+                            <legend>Tamanhos / opções (opcional)</legend>
+                            <div id="lista-opcoes-form" class="tabela-doces"></div>
+                            <button type="button" id="add-opcao" class="botao-pequeno">+ Adicionar opção</button>
+                        </fieldset>
+
+                        <label>Foto
+                            <input type="file" id="doce-foto" accept="image/*">
+                            <small class="dica">Ou cole o link de uma foto abaixo</small>
+                        </label>
+                        <label>Link da foto
+                            <input type="url" id="doce-foto-url" placeholder="https://...">
+                        </label>
+                        <img id="previa" class="previa-foto" alt="Prévia da foto" hidden>
+
+                        <div class="inteira escolhas">
+                            <label class="linha-check"><input type="checkbox" id="doce-disponivel" checked> Disponível</label>
+                            <label class="linha-check"><input type="checkbox" id="doce-destaque"> Destaque (aparece primeiro)</label>
+                        </div>
+
+                        <p id="doce-erro" class="erro inteira" hidden></p>
+
+                        <div class="inteira botoes-linha">
+                            <button type="button" id="cancelar-doce" class="botao botao-contorno" hidden>Cancelar</button>
+                            <button type="submit" id="salvar-doce" class="botao botao-cheio">Salvar doce</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="cartao">
+                    <h2>Doces cadastrados</h2>
+                    <div id="tabela-doces" class="tabela-doces"></div>
+                </div>
+            </div>
+
+            <div id="aba-categorias" hidden>
+                <div class="cartao">
+                    <h2>Categorias</h2>
+                    <form id="form-categoria" class="formulario botoes-linha">
+                        <input type="text" id="categoria-nome" maxlength="40" placeholder="Ex.: Tortas" required>
+                        <button type="submit" class="botao botao-cheio">Adicionar</button>
+                    </form>
+                    <div id="tabela-categorias" class="tabela-doces" style="margin-top:16px"></div>
+                </div>
+            </div>
+
+            <div id="aba-config" hidden>
+                <div class="cartao">
+                    <h2>Configurações da loja</h2>
+                    <form id="form-config" class="formulario grade-form">
+                        <label class="inteira linha-check"><input type="checkbox" id="cfg-aberto"> Recebendo pedidos agora</label>
+                        <label>WhatsApp (com DDI e DDD, só números)
+                            <input type="text" id="cfg-whatsapp" inputmode="numeric" placeholder="5535999999999" required>
+                        </label>
+                        <label>Instagram
+                            <input type="text" id="cfg-instagram" placeholder="confeitariadv">
+                        </label>
+                        <label>Taxa de entrega (R$)
+                            <input type="number" id="cfg-taxa" min="0" step="0.01">
+                            <small class="dica">Deixe 0 para "a combinar"</small>
+                        </label>
+                        <label>Dias de antecedência para encomendas
+                            <input type="number" id="cfg-dias" min="0" max="30" step="1">
+                        </label>
+                        <div class="inteira">
+                            <button type="submit" class="botao botao-cheio">Salvar configurações</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+    <script src="assets/js/painel.js"></script>
+</body>
+</html>
